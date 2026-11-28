@@ -133,7 +133,7 @@ scripts/     capture/ regenerates the README screenshots
 
 | Module | Tests |
 |---|---|
-| `core` | 113 (including real OpenRewrite, Maven and JGit integration tests) |
+| `core` | 118 (including real OpenRewrite, Maven and JGit integration tests) |
 | `api` | 10 (against a real in-memory database) |
 | `dashboard` | 17 (headless Chrome) |
 | `samples/*` | 32 |
