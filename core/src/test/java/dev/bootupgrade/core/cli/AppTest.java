@@ -121,6 +121,24 @@ class AppTest {
     }
 
     @Test
+    void anUnreachableApiWarningExplainsWhyInsteadOfSayingNull() throws IOException {
+        // Connecting to a port with nothing listening makes java.net.http.HttpClient throw a
+        // java.net.ConnectException whose own getMessage() is null (the real reason only lives in
+        // its cause chain), so a naive "warning: ... " + e.getMessage() prints the literal word "null".
+        Path project = mavenProject("8", "2.7.18");
+
+        int exitCode = App.run(
+                new String[] {project.toString(), "--out", tmp.resolve("o").toString(), "--report-to", "http://127.0.0.1:9"},
+                out, returning(RunStatus.SUCCEEDED));
+
+        assertThat(exitCode).isZero();
+        assertThat(output())
+                .contains("warning: could not report to http://127.0.0.1:9")
+                .doesNotContain(": null")
+                .containsAnyOf("ConnectException", "Connection refused");
+    }
+
+    @Test
     void aProjectPathThatMakesGitRejectTheBranchNameIsReportedAsFailedNotARawStackTrace() throws IOException {
         // A directory name with a space in it (same as a real checkout like "/tmp/legacy rest service")
         // produces a branch name JGit refuses to create, exactly as the real pipeline would build one:

@@ -122,7 +122,9 @@ public final class App {
                 int status = new RunReporter().report(reportTo, result);
                 out.println("Reported to " + reportTo + " (HTTP " + status + ")");
             } catch (IOException | InterruptedException | RuntimeException e) {
-                out.println("warning: could not report to " + reportTo + ": " + e.getMessage());
+                String reason = e.getMessage() != null ? e.getMessage()
+                        : (e.getCause() != null ? e.getCause().toString() : e.getClass().getSimpleName());
+                out.println("warning: could not report to " + reportTo + ": " + reason);
             }
         }
         return switch (result.status()) {
