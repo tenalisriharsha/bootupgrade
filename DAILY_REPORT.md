@@ -83,7 +83,7 @@ current.
 
 | Module | Result |
 |---|---|
-| `core` | 104/104 |
+| `core` | 118/118 |
 | `api` | 10/10 (real H2 in-memory database) |
 | `dashboard` | 17/17 (headless Karma/Jasmine via `ChromeHeadlessCI`) |
 | `samples/legacy-rest-service` | 13/13 |
@@ -91,7 +91,7 @@ current.
 | `samples/legacy-security-service` | 6/6 |
 | `infra` (`terraform test`, mocked AWS provider) | 19/19 |
 
-**182 checks, all green.** `terraform fmt -check -recursive` and
+**196 checks, all green.** `terraform fmt -check -recursive` and
 `terraform validate` also pass at the root and in every module. No
 `terraform apply` or AWS CLI/SDK call was ever run — only dummy credentials
 exist in this environment, and a `terraform plan` against them fails at
@@ -111,11 +111,6 @@ with `mock_provider` instead.
   `FakeLlmClient`, a deterministic scripted implementation. `LlmClient` is
   a clean interface specifically so a real provider-backed implementation
   is a drop-in, but one was never built or exercised against a live API.
-- **The CLI pipeline and the API are not wired together.** A real
-  `UpgradeRun` produced by `core/pipeline` is never actually POSTed to
-  `api` — the API was seeded directly with realistic sample data for the
-  dashboard screenshots and demo. The two were built to the same domain
-  shape on purpose, but the HTTP call connecting them doesn't exist yet.
 - **No auth anywhere.** Neither `api` nor `dashboard` has any
   authentication or authorization — anyone who can reach the ALB/
   CloudFront URL can read and write upgrade run data.
@@ -136,9 +131,6 @@ with `mock_provider` instead.
 - A real `LlmClient` implementation backed by an actual model API,
   dropped in behind the existing interface with no changes needed
   elsewhere.
-- Wire `core/pipeline` to actually POST each `UpgradeRun`/`UpgradeStep` to
-  `api` as it runs, so the dashboard reflects real upgrade attempts instead
-  of seeded demo data.
 - Auth on `api` (at minimum an API key for writes) and `dashboard` (even a
   simple login), especially before any real deployment.
 - Richer diff rendering — store and render the actual unified diff per
