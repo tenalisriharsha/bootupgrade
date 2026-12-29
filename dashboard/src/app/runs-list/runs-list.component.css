@@ -14,11 +14,17 @@ h1 {
   margin-bottom: 1.5rem;
 }
 
-.runs-table {
-  background: var(--surface-1);
+.runs-table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
   border: 1px solid var(--border);
   border-radius: 10px;
-  overflow: hidden;
+}
+
+.runs-table {
+  background: var(--surface-1);
+  border-collapse: collapse;
+  width: 100%;
 }
 
 .runs-table th {
